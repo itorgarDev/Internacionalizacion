@@ -410,6 +410,13 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         {
             TriviaPlayer.LocalPlayer.Expression = TriviaPlayer.AvatarExpressions.Angry_WrongAnswer;
         }
+
+        // Guarda la puntuación de la partida en la persistencia local
+        GestorPersistencia persistencia = FindObjectOfType<GestorPersistencia>();
+        if (persistencia != null && TriviaPlayer.LocalPlayer != null)
+        {
+            persistencia.GuardarPuntuacionPartida(TriviaPlayer.LocalPlayer.Score);
+        }
     }
 
     private void OnGameStateShowAnswer()
